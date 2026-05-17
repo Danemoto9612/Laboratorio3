@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>View Customer</title>
+    <h:outputStylesheet library="css" name="jsfcrud.css"/>
+</h:head>
+
+<h:body>
+    <h2>View Customer</h2>
+    <h:form>
+        <h:panelGrid columns="2" border="0" cellpadding="4">
+
+            <h:outputText value="Customer Id:"/>
+            <h:outputText value="#{customerController.selected.customerId}"/>
+
+            <h:outputText value="Name:"/>
+            <h:outputText value="#{customerController.selected.name}"/>
+
+            <h:outputText value="Address Line 1:"/>
+            <h:outputText value="#{customerController.selected.addressline1}"/>
+
+            <h:outputText value="Address Line 2:"/>
+            <h:outputText value="#{customerController.selected.addressline2}"/>
+
+            <h:outputText value="City:"/>
+            <h:outputText value="#{customerController.selected.city}"/>
+
+            <h:outputText value="State:"/>
+            <h:outputText value="#{customerController.selected.state}"/>
+
+            <h:outputText value="Phone:"/>
+            <h:outputText value="#{customerController.selected.phone}"/>
+
+            <h:outputText value="Fax:"/>
+            <h:outputText value="#{customerController.selected.fax}"/>
+
+            <h:outputText value="Email:"/>
+            <h:outputText value="#{customerController.selected.email}"/>
+
+            <h:outputText value="Credit Limit:"/>
+            <h:outputText value="#{customerController.selected.creditLimit}"/>
+
+            <h:outputText value="Discount Code:"/>
+            <h:outputText value="#{customerController.selected.discountCode}"/>
+
+            <h:outputText value="Zip:"/>
+            <h:outputText value="#{customerController.selected.zip}"/>
+
+        </h:panelGrid>
+
+        <br/>
+        <h:commandButton action="#{customerController.prepareEdit}" value="Edit"/>
+        <h:outputText value=" "/>
+        <h:commandLink action="#{customerController.destroyAndView}" value="Delete"
+                       onclick="if (! confirm('Are you sure?')) return false;"/>
+        <h:outputText value=" "/>
+        <h:commandButton action="#{customerController.prepareList}" value="Back to List"/>
+    </h:form>
+</h:body>
+</html>

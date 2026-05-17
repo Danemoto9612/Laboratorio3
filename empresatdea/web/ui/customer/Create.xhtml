@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Create Customer</title>
+    <h:outputStylesheet library="css" name="jsfcrud.css"/>
+</h:head>
+
+<h:body>
+    <h2>Create Customer</h2>
+    <h:form>
+        <h:panelGrid columns="2">
+
+            <h:outputLabel value="Customer Id:" for="customerId"/>
+            <h:inputText id="customerId" value="#{customerController.selected.customerId}" required="true"/>
+
+            <h:outputLabel value="Name:" for="name"/>
+            <h:inputText id="name" value="#{customerController.selected.name}" maxlength="30"/>
+
+            <h:outputLabel value="Address Line 1:" for="addressline1"/>
+            <h:inputText id="addressline1" value="#{customerController.selected.addressline1}" maxlength="30"/>
+
+            <h:outputLabel value="Address Line 2:" for="addressline2"/>
+            <h:inputText id="addressline2" value="#{customerController.selected.addressline2}" maxlength="30"/>
+
+            <h:outputLabel value="City:" for="city"/>
+            <h:inputText id="city" value="#{customerController.selected.city}" maxlength="25"/>
+
+            <h:outputLabel value="State:" for="state"/>
+            <h:inputText id="state" value="#{customerController.selected.state}" maxlength="2"/>
+
+            <h:outputLabel value="Phone:" for="phone"/>
+            <h:inputText id="phone" value="#{customerController.selected.phone}" maxlength="12"/>
+
+            <h:outputLabel value="Fax:" for="fax"/>
+            <h:inputText id="fax" value="#{customerController.selected.fax}" maxlength="12"/>
+
+            <h:outputLabel value="Email:" for="email"/>
+            <h:inputText id="email" value="#{customerController.selected.email}" maxlength="40"/>
+
+            <h:outputLabel value="Credit Limit:" for="creditLimit"/>
+            <h:inputText id="creditLimit" value="#{customerController.selected.creditLimit}"/>
+
+            <h:outputLabel value="Discount Code:" for="discountCode"/>
+            <h:selectOneMenu id="discountCode" value="#{customerController.selected.discountCode}">
+                <f:selectItems value="#{customerController.itemsAvailableSelectOne}"/>
+            </h:selectOneMenu>
+
+        </h:panelGrid>
+
+        <br/>
+        <h:commandButton action="#{customerController.create}" value="Save"/>
+        <h:outputText value=" "/>
+        <h:commandButton action="#{customerController.prepareList}" value="Cancel" immediate="true"/>
+
+        <h:messages errorStyle="color: red" infoStyle="color: green"/>
+    </h:form>
+</h:body>
+</html>
